@@ -1,0 +1,70 @@
+# Non-secret application settings. Put GEMINI_API_KEY in .env
+
+app:
+  name: "AI Book Translator"
+  host: "127.0.0.1"
+  port: 8000
+  log_level: "INFO"
+
+paths:
+  temp_dir: "temp"
+  output_dir: "output"
+  logs_dir: "logs"
+  dictionary_dir: "dictionary"
+  # CJK font for Chinese output (Stage 5). Leave empty to auto-detect system fonts.
+  cjk_font_path: ""
+
+features:
+  dictionary_enabled: true
+  ocr_enabled: true
+  gemini_enabled: true
+  ollama_enabled: true
+
+translation:
+  default_direction: "en_to_zh"
+  max_chapter_chars: 12000
+  # Local models need much smaller chunks to avoid timeouts
+  ollama_max_chars: 2500
+  chunk_overlap_chars: 200
+  # How many times to halve a chunk and retry after an Ollama timeout
+  ollama_timeout_retries: 2
+
+gemini:
+  model: "gemini-2.0-flash"
+  timeout_seconds: 120
+  max_retries: 2
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  model: "qwen3:8b"
+  # Overall safety ceiling; streaming uses shorter idle read timeouts
+  timeout_seconds: 600
+  connect_timeout_seconds: 10
+  read_timeout_seconds: 120
+  temperature: 0.2
+  num_ctx: 4096
+  num_predict: 2048
+  # Critical for Qwen3 speed — skip chain-of-thought tokens
+  think: false
+  keep_alive: "10m"
+
+ocr:
+  lang: "eng+chi_sim"
+  dpi: 200
+
+layout:
+  # Minimum font-size ratio vs median body size to treat a line as a heading
+  heading_size_ratio: 1.35
+  # Never shrink below this fraction of original font size
+  min_font_scale: 0.85
+  # Extra vertical gap (pt) when jumping past images / splitting pages
+  overflow_line_gap: 4.0
+  # Reflow engine metrics
+  line_gap_factor: 1.3
+  paragraph_spacing: 8.0
+  heading_spacing_after: 14.0
+  top_margin_ratio: 0.08
+  bottom_margin_ratio: 0.08
+  side_margin_ratio: 0.06
+  # Warn in logs if rebuilt PDF exceeds this size (MB)
+  max_output_mb: 200

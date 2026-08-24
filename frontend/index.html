@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Book Translator</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Local · EN ↔ ZH</p>
+        <h1>AI Book Translator</h1>
+        <p class="subtitle">Preserve layout. Translate by chapter. Fail over to local models automatically.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel drop-panel">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PDF">
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+          <div class="dropzone-inner">
+            <strong>Drop a PDF book here</strong>
+            <span>or click to browse</span>
+            <p id="fileLabel" class="file-label">No file selected</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span>Translation direction</span>
+            <select id="direction">
+              <option value="en_to_zh">English → Chinese</option>
+              <option value="zh_to_en">Chinese → English</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button id="translateBtn" class="btn primary" disabled>Translate</button>
+            <button id="pauseBtn" class="btn secondary" type="button" disabled>Pause</button>
+            <button id="resumeBtn" class="btn secondary" type="button" disabled>Resume</button>
+            <a id="downloadBtn" class="btn secondary hidden" href="#">Download PDF</a>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="stageLabel">Idle</span>
+            <span id="percentLabel">0%</span>
+          </div>
+          <div class="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <p id="etaLabel" class="eta">ETA: —</p>
+        </div>
+      </section>
+
+      <section class="panel console-panel">
+        <div class="console-header">
+          <h2>Console</h2>
+          <button id="clearLogBtn" class="btn ghost" type="button">Clear</button>
+        </div>
+        <pre id="console" class="console" aria-live="polite"></pre>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

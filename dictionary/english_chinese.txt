@@ -1,0 +1,5 @@
+﻿# Optional custom terminology (source -> target).
+# Formats: TAB-separated, key=value, or key => value
+Harry Potter	哈利·波特
+API	API
+machine learning	机器学习
